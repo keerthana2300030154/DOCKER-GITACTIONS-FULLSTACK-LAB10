@@ -4,7 +4,7 @@ services:
     container_name: mysql-db
     environment:
       MYSQL_ROOT_PASSWORD: docker
-      MYSQL_DATABASE: klustudentdb
+      MYSQL_DATABASE: demodb
     ports:
       - "3307:3306"
     volumes:
@@ -13,7 +13,7 @@ services:
       - springboot-mysql-net
 
   backend:
-    image: suryakiran1993/docker-backend:latest
+    image: keerthana2300030154/docker-demo-backend:latest
     container_name: springboot
     ports:
       - "2025:2000"
@@ -24,7 +24,7 @@ services:
       - springboot-mysql-net
 
   frontend:
-    image: suryakiran1993/docker-frontend:latest
+    image: suryakiran1993/docker-demo-frontend:latest
     container_name: react
     ports:
       - "3000:80"
